@@ -1,0 +1,121 @@
+HD-003 — Network Connectivity Failure
+
+Ticket Information
+
+Category: Network Troubleshooting
+
+Priority: P3 — Individual User
+
+Environment: Windows laptop, wireless network
+
+Status: Resolved
+
+Lab Type: Simulated Help Desk Incident
+
+Problem Description
+
+The simulated user reported an inability to access websites and external network resources.
+
+The incident was reproduced by intentionally disconnecting the laptop from its Wi-Fi network.
+
+Initial Hypothesis
+
+The connectivity failure was caused by the absence of an active wireless network connection.
+
+Diagnostic Tools
+
+Windows PowerShell
+
+ipconfig /all
+
+ping 127.0.0.1
+
+ping 192.168.1.1
+
+ping 8.8.8.8
+
+nslookup google.com
+
+Test-NetConnection google.com -Port 443
+
+Diagnostic Findings
+
+Disconnected State
+
+Loopback connectivity succeeded with 0% packet loss.
+
+Ping requests to the local router failed with 100% packet loss.
+
+Ping requests to 8.8.8.8 failed with 100% packet loss.
+
+DNS resolution failed with repeated request timeouts.
+
+Websites were inaccessible.
+
+Reconnected State
+
+The wireless adapter displayed a valid private IPv4 configuration.
+
+DHCP was enabled, with lease information present.
+
+External ping requests succeeded with 0% packet loss.
+
+Average round-trip latency was 10 milliseconds.
+
+DNS successfully resolved google.com to IPv4 and IPv6 addresses.
+
+TCP connectivity to port 443 succeeded.
+
+Website accessibility was restored.
+
+Root Cause
+
+The simulated incident was caused by intentional disconnection from the wireless network, preventing normal communication with local and external network resources.
+
+Resolution
+
+Reconnected the laptop to its Wi-Fi network and repeated diagnostic tests to verify restored connectivity.
+
+Verification
+
+External IP connectivity: Passed
+
+DNS resolution: Passed
+
+TCP port 443 connectivity: Passed
+
+Website accessibility: Passed
+
+Lessons Learned
+
+A successful loopback test does not establish external network connectivity.
+
+DNS timeouts can result from underlying network connectivity problems.
+
+Disconnected network adapters do not necessarily indicate that the entire computer is disconnected.
+
+Multiple diagnostic tests provide stronger evidence than relying on a single command.
+
+Functionality must be verified after implementing a solution.
+
+Technical Skills Demonstrated
+
+Windows network troubleshooting
+
+TCP/IP fundamentals
+
+DHCP configuration analysis
+
+DNS diagnostics
+
+ICMP connectivity testing
+
+PowerShell diagnostics
+
+Root cause analysis
+
+Technical documentation
+
+Conclusion
+
+The simulated network connectivity incident was successfully diagnosed, resolved and verified. Normal website accessibility was restored.
